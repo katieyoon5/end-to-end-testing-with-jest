@@ -1,4 +1,4 @@
-const mongoose = require('../dbConection');
+const mongoose = require('../dbConnection');
 
 const { Schema } = mongoose;
 

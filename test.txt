@@ -1,0 +1,54 @@
+const request = require('supertest');
+const app = require('../index');
+
+test('GET / should work', async () => { //test the home route 
+
+    const res = await request(app).get('/'); //send fake request. pretend user visited 
+
+    expect(res.statusCode).toBe(200); //check response. server should return 200 
+
+});
+
+test('adds numbers', ()=>{
+    expect(1+1).toBe(2)
+})
+
+describe('login tests', ()=>{
+    test('good login ', async()=>{
+
+    })
+    test('bad login', async()=>{
+
+    })
+})
+
+test('user logs in ', async()=>{
+    //arrange prepares data 
+    const user={
+        username: 'admin',
+        password:'okay'
+    }
+    //act do action 
+    const res = await request(app)
+        .post('/login')
+        .send(user); 
+    //assert check result 
+    expect(res.statusCode).toBe(200)
+})
+
+//async(), await request, get post, 
+
+////////////////////////////////////////
+//END POINTSSS CRUD  
+//UPDATING 
+it('updates recipe', async () => {
+
+    const res = await request(app)
+        .patch('/recipes/123')
+        .send({
+            name: 'burger'
+        });
+
+    expect(res.statusCode).toBe(200);
+
+});
